@@ -1,0 +1,27 @@
+# Credenciais
+.env
+.env.*
+!.env.example
+
+# Ambiente virtual Python
+.venv/
+venv/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDEs
+.vscode/
+.idea/
+
+# Logs
+*.log
+*.tmp
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

@@ -1,61 +1,101 @@
 ﻿produto_id,descricao,categoria,fornecedor,unidade,preco_custo,preco_venda,estoque_minimo,situacao
-101,Fertilizante NPK 10-10-10 20 KG,Fertilizantes,Agro Forte,UN,72.50,108.90,10,ATIVO
-102,Fertilizante NPK 20-05-20 20 KG,Fertilizantes,Terra Fértil,UN,84.00,126.50,8,ATIVO
-103,Ureia Agrícola 50 KG,Fertilizantes,NutriCampo,SC,142.00,189.90,12,ATIVO
-104,Calcário Dolomítico 50 KG,Corretivos,Mineral Agro,SC,18.50,29.90,30,INATIVO
-105,Gesso Agrícola 40 KG,Corretivos,Solo Forte,SC,16.80,27.50,25,ATIVO
-106,Semente de Milho Híbrido 5 KG,Sementes,Sementes Brasil,UN,47.00,74.90,15,ATIVO
-107,Semente de Feijão Carioca 10 KG,Sementes,Boa Safra,SC,62.50,96.00,10,ATIVO
-108,Semente de Capim Mombaça 10 KG,Sementes,Pastagem Verde,SC,118.00,169.90,7,ATIVO
-109,Semente de Tomate Santa Clara 100 G,Sementes,Horta Mais,PCT,14.20,24.90,20,ATIVO
-110,Semente de Alface Crespa 50 G,Sementes,Horta Mais,PCT,7.80,13.50,25,ATIVO
-111,Herbicida Glifosato 1 Litro,Defensivos,Campo Limpo,UN,31.80,54.90,8,ATIVO
-112,Herbicida Seletivo 5 Litros,Defensivos,Protege Agro,GL,176.00,239.90,4,ATIVO
-113,Inseticida Agrícola 1 Litro,Defensivos,Defesa Rural,UN,58.40,89.90,6,ATIVO
-114,Fungicida Sistêmico 1 KG,Defensivos,Protege Agro,UN,94.00,137.50,5,ATIVO
-115,Óleo Mineral Agrícola 1 Litro,Defensivos,Campo Limpo,UN,22.90,38.90,10,ATIVO
-116,Pulverizador Costal 20 Litros,Equipamentos,Máquinas do Campo,UN,168.00,249.90,3,ATIVO
-117,Pulverizador Manual 5 Litros,Equipamentos,Agro Tools,UN,48.50,79.90,6,INATIVO
-118,Roçadeira a Gasolina 43 CC,Equipamentos,Máquinas do Campo,UN,690.00,949.90,2,ATIVO
-108,Bomba Submersa 1 CV,Equipamentos,Hidro Rural,UN,520.00,729.00,2,ATIVO
-120,Motobomba a Gasolina 2 Polegadas,Equipamentos,Hidro Rural,UN,740.00,999.90,2,ATIVO
-121,Mangueira para Irrigação 1/2 100 M,Irrigação,Irriga Brasil,RL,132.00,199.90,5,ATIVO
-122,Mangueira Gotejadora 500 M,Irrigação,Água no Campo,RL,285.00,419.90,3,ATIVO
-123,Aspersor Agrícola Rotativo,Irrigação,Irriga Brasil,UN,18.00,32.90,20,ATIVO
-124,Conector para Mangueira 1/2,Irrigação,Água no Campo,UN,2.40,5.90,50,ATIVO
-125,Filtro de Disco 1 Polegada,Irrigação,Irriga Brasil,UN,39.50,64.90,8,ATIVO
-126,Ração para Bovinos 30 KG,Nutrição Animal,NutriBoi,SC,74.00,99.90,18,ATIVO
-127,Ração para Aves 20 KG,Nutrição Animal,Ave Forte,SC,55.00,78.90,20,ATIVO
-128,Sal Mineral Bovino 25 KG,Nutrição Animal,NutriBoi,SC,-69.50,96.90,15,ATIVO
-129,Suplemento para Equinos 10 KG,Nutrição Animal,Equus Nutri,BD,112.00,159.90,5,ATIVO
-130,Núcleo para Suínos 20 KG,Nutrição Animal,AgroNutri,SC,89.00,126.00,8,INATIVO
-131,Arame Farpado 500 M,Cercas,Aço Rural,RL,298.00,389.90,4,ATIVO
-132,Arame Liso Galvanizado 1000 M,Cercas,Aço Rural,RL,389.00,519.90,3,ATIVO
-133,"Mourão Tratado 2,20 M",Cercas,Madeira Forte,UN,26.00,39.90,40,ATIVO
-134,Grampo para Cerca 1 KG,Cercas,Aço Rural,CX,13.50,22.90,15,ATIVO
-135,Tela Soldada Galvanizada 25 M,Cercas,Metal Campo,RL,248.00,349.90,4,ATIVO
-136,Enxada Larga com Cabo,Ferramentas,Agro Tools,UN,34.00,54.90,12,ATIVO
-137,Facão para Mato 18 Polegadas,Ferramentas,Corte Forte,UN,24.50,39.90,15,ATIVO
-138,Pá Quadrada com Cabo,Ferramentas,Agro Tools,UN,38.00,59.90,10,ATIVO
-139,Carrinho de Mão 60 Litros,Ferramentas,Metal Campo,UN,155.00,229.90,5,ATIVO
-140,Tesoura de Poda Profissional,Ferramentas,Corte Forte,UN,46.00,72.90,8,ATIVO
-141,Luva de Raspa Cano Curto,EPIs,Proteção Rural,PAR,9.80,18.90,25,ATIVO
-142,Bota de PVC Cano Longo,EPIs,Proteção Rural,PAR,42.00,69.90,,ATIVO
-143,Máscara Respiratória com Filtro,EPIs,SegCampo,UN,57.00,89.90,8,INATIVO
-144,Óculos de Proteção Transparente,EPIs,SegCampo,UN,8.50,16.90,30,ATIVO
-145,Avental Impermeável Agrícola,EPIs,Proteção Rural,UN,31.00,49.90,10,ATIVO
-146,Bebedouro Automático para Aves,Avicultura,Ave Forte,UN,21.00,34.90,15,ATIVO
-147,Comedouro Tubular 20 KG,Avicultura,Ave Forte,UN,44.00,69.90,8,ATIVO
-148,"Tela para Galinheiro 1,50 X 50 M",Avicultura,Metal Campo,RL,174.00,249.90,4,ATIVO
-149,Vacina Veterinária 50 Doses,Saúde Animal,Vet Rural,FR,38.00,59.90,6,ATIVO
-150,Vermífugo Bovino 1 Litro,Saúde Animal,Vet Rural,UN,72.00,109.90,6,ATIVO
-151,Antisséptico Veterinário 500 ML,Saúde Animal,Saúde no Campo,UN,19.50,34.90,10,ATIVO
-152,Seringa Veterinária 20 ML,Saúde Animal,Saúde no Campo,UN,6.80,12.90,20,ATIVO
-153,Brinco de Identificação Bovino,Pecuária,Identifica Agro,UN,2.60,5.50,100,ATIVO
-154,Balde Plástico Reforçado 20 L,Utilidades,Plasti Rural,UN,18.00,29.90,12,BLOQUEADO
-155,Caixa Plástica Agrícola 40 L,Utilidades,Plasti Rural,UN,32.00,49.90,10,ATIVO
-156,Lona Plástica Preta 4 X 100 M,Utilidades,Cobertura Forte,RL,235.00,329.90,3,INATIVO
-157,Corda Trançada 12 MM 100 M,Utilidades,Corda Brasil,RL,89.00,139.90,5,ATIVO
-158,Balança Digital 300 KG,Equipamentos,Peso Certo,UN,620.00,849.90,2,ATIVO
-159,Medidor de Umidade de Grãos,Equipamentos,Agro Tech,UN,415.00,589.90,2,ATIVO
-160,Kit de Análise de Solo,Laboratório,Agro Tech,CX,128.00,189.90,4,ATIVO
+101,Fertilizante NPK 10-10-10 1 KG,Fertilizantes,Jesus,UN,376.85,694.25,60.00,ATIVO
+102,Fertilizante NPK 20-05-20 5 KG,Fertilizantes,Gomes - ME,UN,827.90,1266.35,5.00,ATIVO
+103,Ureia Agrícola 10 KG,Fertilizantes,Abreu Caldeira - ME,SC,140.35,188.29,45.00,ATIVO
+104,Fosfato Natural 20 KG,Fertilizantes,Correia,SC,607.77,950.10,12.00,ATIVO
+105,Adubo Orgânico 25 KG,Fertilizantes,Casa Grande,SC,130.03,230.13,39.00,ATIVO
+106,Semente de Milho Híbrido 50 KG,Sementes,Correia,SC,174.55,281.38,26.00,ATIVO
+107,Semente de Feijão Carioca 1 LITRO,Sementes,Casa Grande,UN,156.51,207.10,13.00,ATIVO
+108,Semente de Capim Mombaça 5 LITROS,Sementes,Andrade - EI,GL,753.34,1232.86,43.00,ATIVO
+109,Semente de Tomate 100 METROS,Sementes,Correia,RL,682.96,881.34,60.00,ATIVO
+110,Semente de Alface CAIXA,Sementes,Andrade - EI,CX,170.71,307.09,16.00,ATIVO
+111,Herbicida Glifosato 1 KG,Defensivos,da Costa Cirino e Filhos,UN,594.96,1027.51,56.00,ATIVO
+112,Herbicida Seletivo 5 KG,Defensivos,Aragão - ME,UN,623.01,799.00,19.00,ATIVO
+113,Inseticida Agrícola 10 KG,Defensivos,Guerra,SC,370.52,503.05,50.00,ATIVO
+114,Fungicida Sistêmico 20 KG,Defensivos,Gomes - ME,SC,130.10,221.66,7.00,ATIVO
+115,Óleo Mineral Agrícola 25 KG,Defensivos,Andrade - EI,SC,371.46,584.35,10.00,ATIVO
+116,Mangueira para Irrigação 50 KG,Irrigação,Silveira,SC,526.78,897.11,52.00,ATIVO
+117,Mangueira Gotejadora 1 LITRO,Irrigação,Rios,UN,312.50,555.47,11.00,ATIVO
+118,Aspersor Rotativo 5 LITROS,Irrigação,Correia,GL,843.96,1417.50,32.00,ATIVO
+119,Conector para Mangueira 100 METROS,Irrigação,Castro Araújo - ME,RL,328.82,421.38,37.00,ATIVO
+120,Filtro de Disco CAIXA,Irrigação,Rios,CX,258.74,424.53,9.00,ATIVO
+121,Enxada Larga 1 KG,Ferramentas,Rios,UN,253.41,450.38,28.00,ATIVO
+122,Facão para Mato 5 KG,Ferramentas,Rios,UN,779.23,945.01,51.00,ATIVO
+123,Pá Quadrada 10 KG,Ferramentas,Abreu Caldeira - ME,SC,814.02,1015.08,26.00,ATIVO
+124,Carrinho de Mão 20 KG,Ferramentas,Aragão - ME,SC,791.94,1024.98,9.00,ATIVO
+125,Tesoura de Poda 25 KG,Ferramentas,Guerra,SC,842.10,1536.61,16.00,ATIVO
+126,Ração para Bovinos 50 KG,Nutrição Animal,Viana,SC,763.27,1146.50,10.00,ATIVO
+127,Ração para Aves 1 LITRO,Nutrição Animal,Silveira,UN,195.64,338.94,44.00,ATIVO
+128,Sal Mineral Bovino 5 LITROS,Nutrição Animal,Cassiano,GL,360.55,457.55,11.00,ATIVO
+129,Suplemento para Equinos 100 METROS,Nutrição Animal,Aragão - ME,RL,664.17,868.89,43.00,ATIVO
+130,Núcleo para Suínos CAIXA,Nutrição Animal,Castro Araújo - ME,CX,427.90,657.53,47.00,ATIVO
+131,Luva de Raspa 1 KG,EPIs,Siqueira,UN,436.97,676.01,28.00,ATIVO
+132,Bota de PVC 5 KG,EPIs,Siqueira,UN,149.77,212.74,30.00,ATIVO
+133,Máscara Respiratória 10 KG,EPIs,Casa Grande,SC,761.95,1053.66,40.00,ATIVO
+134,Óculos de Proteção 20 KG,EPIs,Jesus,SC,529.68,714.09,52.00,ATIVO
+135,Avental Impermeável 25 KG,EPIs,Jesus,SC,538.89,667.03,39.00,ATIVO
+136,Pulverizador Costal 50 KG,Equipamentos,Abreu Caldeira - ME,SC,632.84,1038.49,15.00,ATIVO
+137,Pulverizador Manual 1 LITRO,Equipamentos,Aragão - ME,UN,163.08,238.80,8.00,ATIVO
+138,Roçadeira a Gasolina 5 LITROS,Equipamentos,Viana,GL,469.48,811.01,57.00,ATIVO
+139,Bomba Submersa 100 METROS,Equipamentos,Correia,RL,44.23,66.69,48.00,ATIVO
+140,Balança Digital CAIXA,Equipamentos,Aragão - ME,CX,224.04,304.85,22.00,ATIVO
+141,Arame Farpado 1 KG,Cercas,Siqueira,UN,234.34,334.21,52.00,ATIVO
+142,Arame Liso Galvanizado 5 KG,Cercas,Siqueira,UN,440.74,582.04,51.00,ATIVO
+143,Mourão Tratado 10 KG,Cercas,Andrade - EI,SC,521.26,677.38,58.00,ATIVO
+144,Grampo para Cerca 20 KG,Cercas,Abreu Caldeira - ME,SC,391.36,559.62,24.00,ATIVO
+145,Tela Soldada 25 KG,Cercas,Silveira,SC,150.43,272.64,17.00,ATIVO
+146,Vacina Veterinária 50 KG,Saúde Animal,Araújo e Filhos,SC,298.23,410.05,28.00,ATIVO
+147,Vermífugo Bovino 1 LITRO,Saúde Animal,da Costa Cirino e Filhos,UN,644.88,805.10,22.00,ATIVO
+148,Antisséptico Veterinário 5 LITROS,Saúde Animal,Viana,GL,366.39,556.55,20.00,ATIVO
+149,Seringa Veterinária 100 METROS,Saúde Animal,Cassiano,RL,238.29,339.54,35.00,ATIVO
+150,Brinco de Identificação CAIXA,Saúde Animal,Andrade - EI,CX,319.83,588.90,17.00,ATIVO
+151,Fertilizante NPK 10-10-10 5 KG,Fertilizantes,Correia,UN,731.70,1093.30,54.00,ATIVO
+152,Fertilizante NPK 20-05-20 10 KG,Fertilizantes,Guerra,SC,810.77,1065.32,37.00,ATIVO
+153,Ureia Agrícola 20 KG,Fertilizantes,Gomes - ME,SC,41.10,70.57,47.00,ATIVO
+154,Fosfato Natural 25 KG,Fertilizantes,Rios,SC,224.47,302.23,6.00,ATIVO
+155,Adubo Orgânico 50 KG,Fertilizantes,Abreu Caldeira - ME,SC,38.84,47.24,13.00,ATIVO
+156,Semente de Milho Híbrido 1 LITRO,Sementes,Correia,UN,330.77,514.25,30.00,ATIVO
+157,Semente de Feijão Carioca 5 LITROS,Sementes,Abreu Caldeira - ME,GL,18.48,25.78,16.00,ATIVO
+158,Semente de Capim Mombaça 100 METROS,Sementes,Aragão - ME,RL,100.39,140.56,18.00,ATIVO
+159,Semente de Tomate CAIXA,Sementes,Vargas,CX,206.38,277.49,18.00,ATIVO
+160,Semente de Alface 1 KG,Sementes,Siqueira,UN,211.14,274.71,5.00,ATIVO
+161,Herbicida Glifosato 5 KG,Defensivos,Araújo e Filhos,UN,715.99,986.79,54.00,ATIVO
+162,Herbicida Seletivo 10 KG,Defensivos,Correia,SC,9.31,13.48,56.00,ATIVO
+163,Inseticida Agrícola 20 KG,Defensivos,Rios,SC,84.43,111.52,24.00,INATIVO
+164,Fungicida Sistêmico 25 KG,Defensivos,Rios,SC,358.59,558.43,45.00,ATIVO
+165,Óleo Mineral Agrícola 50 KG,Defensivos,Siqueira,SC,239.26,296.44,11.00,ATIVO
+166,Mangueira para Irrigação 1 LITRO,Irrigação,Lopes,UN,571.28,889.68,13.00,ATIVO
+167,Mangueira Gotejadora 5 LITROS,Irrigação,Castro Araújo - ME,GL,273.74,478.79,32.00,ATIVO
+168,Aspersor Rotativo 100 METROS,Irrigação,Jesus,RL,455.63,740.61,7.00,ATIVO
+169,Conector para Mangueira CAIXA,Irrigação,da Costa Cirino e Filhos,CX,564.50,778.12,39.00,ATIVO
+170,Filtro de Disco 1 KG,Irrigação,Silveira,UN,297.85,428.35,36.00,ATIVO
+171,Enxada Larga 5 KG,Ferramentas,Cassiano,UN,837.62,1471.71,25.00,ATIVO
+172,Facão para Mato 10 KG,Ferramentas,Silveira,SC,480.89,613.71,17.00,ATIVO
+173,Pá Quadrada 20 KG,Ferramentas,Cassiano,SC,400.55,573.30,24.00,ATIVO
+174,Carrinho de Mão 25 KG,Ferramentas,Vargas,SC,30.26,42.91,56.00,ATIVO
+175,Tesoura de Poda 50 KG,Ferramentas,Silveira,SC,18.13,28.33,47.00,ATIVO
+176,Ração para Bovinos 1 LITRO,Nutrição Animal,Siqueira,UN,508.55,677.84,38.00,ATIVO
+177,Ração para Aves 5 LITROS,Nutrição Animal,da Costa Cirino e Filhos,GL,596.75,1065.91,12.00,ATIVO
+178,Sal Mineral Bovino 100 METROS,Nutrição Animal,Andrade - EI,RL,228.37,374.09,46.00,ATIVO
+179,Suplemento para Equinos CAIXA,Nutrição Animal,Viana,CX,131.93,241.32,35.00,ATIVO
+180,Núcleo para Suínos 1 KG,Nutrição Animal,Cassiano,UN,34.40,54.51,54.00,ATIVO
+181,Luva de Raspa 5 KG,EPIs,Castro Araújo - ME,UN,196.76,317.69,54.00,ATIVO
+182,Bota de PVC 10 KG,EPIs,Araújo e Filhos,SC,815.08,1420.59,24.00,ATIVO
+183,Máscara Respiratória 20 KG,EPIs,Silveira,SC,809.46,1196.88,46.00,ATIVO
+184,Óculos de Proteção 25 KG,EPIs,Castro Araújo - ME,SC,285.53,507.72,43.00,ATIVO
+185,Avental Impermeável 50 KG,EPIs,Vargas,SC,58.38,101.97,51.00,ATIVO
+186,Pulverizador Costal 1 LITRO,Equipamentos,Silveira,UN,565.93,710.27,36.00,ATIVO
+187,Pulverizador Manual 5 LITROS,Equipamentos,Casa Grande,GL,420.43,669.94,25.00,ATIVO
+188,Roçadeira a Gasolina 100 METROS,Equipamentos,Gomes - ME,RL,473.62,800.24,15.00,ATIVO
+189,Bomba Submersa CAIXA,Equipamentos,Abreu Caldeira - ME,CX,321.40,519.55,60.00,ATIVO
+190,Balança Digital 1 KG,Equipamentos,Lopes,UN,224.99,374.96,21.00,ATIVO
+191,Arame Farpado 5 KG,Cercas,Cassiano,UN,650.21,1052.45,39.00,ATIVO
+192,Arame Liso Galvanizado 10 KG,Cercas,Lopes,SC,537.99,941.70,44.00,ATIVO
+193,Mourão Tratado 20 KG,Cercas,Andrade - EI,SC,466.33,692.60,52.00,ATIVO
+194,Grampo para Cerca 25 KG,Cercas,da Costa Cirino e Filhos,SC,684.55,1070.73,37.00,ATIVO
+195,Tela Soldada 50 KG,Cercas,Cassiano,SC,365.51,484.67,28.00,ATIVO
+196,Vacina Veterinária 1 LITRO,Saúde Animal,Araújo e Filhos,UN,513.95,760.94,15.00,ATIVO
+197,Vermífugo Bovino 5 LITROS,Saúde Animal,Correia,GL,487.86,665.34,37.00,ATIVO
+198,Antisséptico Veterinário 100 METROS,Saúde Animal,Castro Araújo - ME,RL,526.90,915.24,44.00,INATIVO
+199,Seringa Veterinária CAIXA,Saúde Animal,Rios,CX,230.13,281.99,50.00,ATIVO
+200,Brinco de Identificação 1 KG,Saúde Animal,Abreu Caldeira - ME,UN,747.51,1232.24,16.00,ATIVO

@@ -1,31 +1,11 @@
 ﻿vendedor_id,nome,equipe,cidade_base,data_admissao,percentual_comissao,situacao
-1,Ana Souza,Comercial Norte,Alagoinhas,2022-03-01,2.00,ATIVO
-2,Carlos Santos,Comercial Litoral,Entre Rios,2023-08-15,1.50,ATIVO
-3,Mariana Lima,Comercial Norte,Araçás,2025-01-10,2.00,INATIVO
-4,Rafael Oliveira,Comercial Metropolitana,Salvador,2021-06-21,2.50,ATIVO
-5,Juliana Ferreira,Comercial Agreste,Feira de Santana,2024-02-05,1.75,ATIVO
-6,Bruno Almeida,Comercial Norte,Aramari,2020-11-18,2.00,ATIVO
-7,Camila Ribeiro,Comercial Litoral,Esplanada,2023-04-12,1.50,ATIVO
-8,Diego Martins,Comercial Metropolitana,Catu,2022-09-03,2.25,INATIVO
-9,Fernanda Rocha,Comercial Agreste,Serrinha,2024-07-22,1.75,ATIVO
-10,Gustavo Pereira,Comercial Norte,Inhambupe,2021-01-14,2.00,ATIVO
-11,Helena Costa,Comercial Litoral,Conde,2025-03-17,1.50,ATIVO
-5,Igor Nascimento,Comercial Metropolitana,Pojuca,2023-10-09,2.25,ATIVO
-13,Jéssica Carvalho,Comercial Agreste,Irará,2022-05-30,1.75,INATIVO
-14,Leandro Barbosa,Comercial Norte,Pedrão,2020-08-11,2.00,ATIVO
-15,Márcia Andrade,Comercial Litoral,Acajutiba,2024-09-16,1.50,ATIVO
-16,Nicolas Santana,Comercial Metropolitana,Salvador,2021-12-06,2.50,ATIVO
-17,Olívia Menezes,Comercial Agreste,Feira de Santana,2025-02-24,1.75,ATIVO
-18,Paulo Moreira,Comercial Norte,Alagoinhas,2022-07-19,2.00,ATIVO
-19,Renata Freitas,Comercial Litoral,Itanagra,2023-06-08,1.50,INATIVO
-20,Sérgio Lopes,Comercial Metropolitana,Camaçari,2020-04-27,2.25,ATIVO
-21,Tatiane Correia,Comercial Agreste,Serrinha,2024-11-04,1.75,ATIVO
-22,,Comercial Norte,Ouriçangas,2021-09-13,2.00,ATIVO
-23,Wesley Dantas,Comercial Litoral,Jandaíra,2023-02-20,1.50,ATIVO
-24,Yasmin Araújo,Comercial Metropolitana,Lauro de Freitas,2025-05-12,2.50,ATIVO
-25,Arthur Teixeira,Comercial Agreste,Feira de Santana,2024-02-30,1.75,INATIVO
-26,Bianca Reis,,Alagoinhas,2024-06-10,2.00,ATIVO
-27,Caio Fonseca,Comercial Litoral,,2023-12-01,,ATIVO
-28,Débora Matos,Comercial Norte,Araçás,2025-04-07,-1.50,ATIVO
-29,Eduardo Vieira,Comercial Metropolitana,Salvador,2021-03-29,2.25,ATIVO
-30,Larissa Gomes,Comercial Agreste,Irará,2024-08-19,1.75,AFASTADO
+1,Sr. Erick Ferreira,Comercial Norte,Pojuca,2023-09-10,1.50,INATIVO
+2,Luiz Felipe Jesus,Comercial Litoral,Feira de Santana,2024-08-15,1.50,ATIVO
+3,Sra. Maria Clara Machado,Comercial Metropolitana,Alagoinhas,2019-08-02,1.50,ATIVO
+4,Srta. Helena Pereira,Comercial Norte,Maceió,2022-09-25,1.00,ATIVO
+5,Raquel Sá,Comercial Sul,Entre Rios,2026-06-02,1.00,ATIVO
+6,Mirella Albuquerque,Comercial Sul,Esplanada,2024-06-04,1.75,ATIVO
+7,Srta. Ana Cecília Abreu,Comercial Metropolitana,Esplanada,2026-06-12,1.75,ATIVO
+8,Clara Jesus,Comercial Norte,Feira de Santana,2021-01-28,1.50,ATIVO
+9,Nicolas Fonseca,Comercial Litoral,Entre Rios,2023-07-20,1.00,ATIVO
+10,Vinicius Araújo,Comercial Metropolitana,Irará,2024-06-07,2.00,ATIVO

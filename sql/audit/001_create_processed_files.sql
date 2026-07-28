@@ -1,3 +1,5 @@
+CREATE SCHEMA IF NOT EXISTS audit;
+
 CREATE TABLE IF NOT EXISTS audit.processed_files (
     file_name TEXT PRIMARY KEY,
     file_hash TEXT NOT NULL,
@@ -7,3 +9,6 @@ CREATE TABLE IF NOT EXISTS audit.processed_files (
         status IN ('PROCESSING', 'SUCCESS', 'FAILED')
     )
 );
+
+CREATE INDEX IF NOT EXISTS idx_processed_files_status
+    ON audit.processed_files (status);

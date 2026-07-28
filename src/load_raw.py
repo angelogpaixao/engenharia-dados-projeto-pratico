@@ -20,7 +20,11 @@ from psycopg.connection import Connection
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA_DIR = PROJECT_ROOT / "dados"
-DDL_FILE = PROJECT_ROOT / "sql" / "raw" / "001_create_raw_tables.sql"
+
+DDL_FILES = [
+    PROJECT_ROOT / "sql" / "raw" / "001_create_raw_tables.sql",
+    PROJECT_ROOT / "sql" / "audit" / "001_create_processed_files.sql",
+]
 
 AUDIT_COLUMNS = [
     "source_file",
@@ -162,10 +166,17 @@ class DiscoveredFile:
     spec: FileSpec
 
 
+@dataclass(frozen=True)
+class ProcessedFile:
+    file_hash: str
+    row_count: int
+    status: str
+
+
 def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Carrega todos os CSVs da pasta dados para a camada RAW, "
+            "Carrega os CSVs na camada RAW de forma idempotente, "
             "preservando os valores recebidos e acrescentando metadados."
         )
     )
@@ -176,21 +187,19 @@ def parse_arguments() -> argparse.Namespace:
         help="Diretório dos CSVs. Padrão: <raiz-do-projeto>/dados",
     )
     parser.add_argument(
-        "--force",
-        action="store_true",
-        help="Carrega novamente arquivos já processados com o mesmo conteúdo.",
-    )
-    parser.add_argument(
         "--full-refresh",
         action="store_true",
-        help="Esvazia as tabelas RAW antes de carregar todos os arquivos.",
+        help=(
+            "Esvazia a RAW e audit.processed_files antes de carregar "
+            "novamente todos os arquivos."
+        ),
     )
     parser.add_argument(
         "--recreate-tables",
         action="store_true",
         help=(
-            "Apaga e recria as tabelas RAW. Use na primeira execução "
-            "para substituir as tabelas antigas da Etapa 0."
+            "Apaga e recria as tabelas RAW e executa uma carga completa. "
+            "Use quando a estrutura da RAW for alterada."
         ),
     )
     return parser.parse_args()
@@ -219,10 +228,10 @@ def connect_database() -> Connection:
 
 def split_sql_statements(script: str) -> list[str]:
     """
-    Divide o DDL deste projeto em comandos individuais.
+    Divide os arquivos DDL simples deste projeto.
 
-    O arquivo DDL não utiliza funções, blocos DO ou strings que contenham
-    ponto e vírgula. Caso isso mude, substitua por um parser SQL apropriado.
+    Os DDLs atuais não contêm funções, blocos DO ou strings com ponto
+    e vírgula. Caso isso mude, use uma ferramenta de migração ou o psql.
     """
     return [
         statement.strip()
@@ -232,14 +241,17 @@ def split_sql_statements(script: str) -> list[str]:
 
 
 def execute_ddl(connection: Connection) -> None:
-    if not DDL_FILE.exists():
-        raise FileNotFoundError(f"Arquivo DDL não encontrado: {DDL_FILE}")
+    for ddl_file in DDL_FILES:
+        if not ddl_file.exists():
+            raise FileNotFoundError(
+                f"Arquivo DDL não encontrado: {ddl_file}"
+            )
 
-    script = DDL_FILE.read_text(encoding="utf-8")
+        script = ddl_file.read_text(encoding="utf-8")
 
-    with connection.transaction():
-        for statement in split_sql_statements(script):
-            connection.execute(statement)
+        with connection.transaction():
+            for statement in split_sql_statements(script):
+                connection.execute(statement)
 
 
 def drop_raw_tables(connection: Connection) -> None:
@@ -248,22 +260,27 @@ def drop_raw_tables(connection: Connection) -> None:
         for table in RAW_TABLES
     )
 
-    query = sql.SQL("DROP TABLE IF EXISTS {} CASCADE").format(identifiers)
+    query = sql.SQL("DROP TABLE IF EXISTS {} CASCADE").format(
+        identifiers
+    )
 
     with connection.transaction():
         connection.execute(query)
 
 
-def truncate_raw_tables(connection: Connection) -> None:
+def reset_raw_and_processed_files(connection: Connection) -> None:
     identifiers = sql.SQL(", ").join(
         sql.Identifier("raw", table)
         for table in RAW_TABLES
     )
 
-    query = sql.SQL("TRUNCATE TABLE {} RESTART IDENTITY").format(identifiers)
+    truncate_query = sql.SQL(
+        "TRUNCATE TABLE {} RESTART IDENTITY"
+    ).format(identifiers)
 
     with connection.transaction():
-        connection.execute(query)
+        connection.execute(truncate_query)
+        connection.execute("DELETE FROM audit.processed_files")
 
 
 def validate_raw_schema(connection: Connection) -> None:
@@ -297,7 +314,9 @@ def validate_raw_schema(connection: Connection) -> None:
 
 def discover_files(data_dir: Path) -> list[DiscoveredFile]:
     if not data_dir.exists():
-        raise FileNotFoundError(f"Diretório de dados não encontrado: {data_dir}")
+        raise FileNotFoundError(
+            f"Diretório de dados não encontrado: {data_dir}"
+        )
 
     discovered: list[DiscoveredFile] = []
 
@@ -310,7 +329,8 @@ def discover_files(data_dir: Path) -> list[DiscoveredFile]:
 
         if spec.required and not matches:
             raise FileNotFoundError(
-                f"Nenhum arquivo encontrado para o padrão: {spec.pattern}"
+                f"Nenhum arquivo encontrado para o padrão: "
+                f"{spec.pattern}"
             )
 
         discovered.extend(
@@ -332,12 +352,6 @@ def calculate_file_hash(path: Path) -> str:
 
 
 def calculate_row_hash(values: Sequence[str]) -> str:
-    """
-    Calcula SHA-256 somente sobre as colunas recebidas do arquivo.
-
-    Os metadados de carga não participam do hash. Assim, linhas idênticas
-    em lotes ou arquivos diferentes recebem o mesmo row_hash.
-    """
     payload = json.dumps(
         list(values),
         ensure_ascii=False,
@@ -346,7 +360,10 @@ def calculate_row_hash(values: Sequence[str]) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def read_csv(path: Path, expected_columns: Sequence[str]) -> pd.DataFrame:
+def read_csv(
+    path: Path,
+    expected_columns: Sequence[str],
+) -> pd.DataFrame:
     frame = pd.read_csv(
         path,
         dtype=str,
@@ -370,7 +387,6 @@ def read_csv(path: Path, expected_columns: Sequence[str]) -> pd.DataFrame:
 
 def build_rows(
     frame: pd.DataFrame,
-    source_columns: Sequence[str],
     source_file: str,
     loaded_at: datetime,
     batch_id: UUID,
@@ -417,25 +433,185 @@ def copy_rows(
                 copy.write_row(row)
 
 
-def was_file_loaded(
+def get_processed_file(
     connection: Connection,
-    source_file: str,
-    file_hash: str,
-) -> bool:
+    file_name: str,
+) -> ProcessedFile | None:
     row = connection.execute(
         """
-        SELECT EXISTS (
-            SELECT 1
-            FROM audit.loaded_files
-            WHERE source_file = %s
-              AND file_hash = %s
-              AND status = 'SUCCESS'
-        )
+        SELECT
+            file_hash,
+            row_count,
+            status
+        FROM audit.processed_files
+        WHERE file_name = %s
         """,
-        (source_file, file_hash),
+        (file_name,),
     ).fetchone()
 
-    return bool(row[0])
+    if row is None:
+        return None
+
+    return ProcessedFile(
+        file_hash=str(row[0]),
+        row_count=int(row[1]),
+        status=str(row[2]),
+    )
+
+
+def mark_processed_file(
+    connection: Connection,
+    file_name: str,
+    file_hash: str,
+    row_count: int,
+    status: str,
+) -> None:
+    connection.execute(
+        """
+        INSERT INTO audit.processed_files (
+            file_name,
+            file_hash,
+            processed_at,
+            row_count,
+            status
+        )
+        VALUES (
+            %s,
+            %s,
+            CURRENT_TIMESTAMP,
+            %s,
+            %s
+        )
+        ON CONFLICT (file_name)
+        DO UPDATE SET
+            file_hash = EXCLUDED.file_hash,
+            processed_at = EXCLUDED.processed_at,
+            row_count = EXCLUDED.row_count,
+            status = EXCLUDED.status
+        WHERE audit.processed_files.status <> 'SUCCESS'
+           OR EXCLUDED.status = 'SUCCESS'
+        """,
+        (
+            file_name,
+            file_hash,
+            row_count,
+            status,
+        ),
+    )
+
+
+def get_raw_file_names(connection: Connection) -> set[str]:
+    unions = sql.SQL(" UNION ALL ").join(
+        sql.SQL("SELECT source_file FROM {}").format(
+            sql.Identifier("raw", table)
+        )
+        for table in RAW_TABLES
+    )
+
+    query = sql.SQL(
+        "SELECT DISTINCT source_file FROM ({}) AS raw_files"
+    ).format(unions)
+
+    return {
+        str(row[0])
+        for row in connection.execute(query).fetchall()
+    }
+
+
+def get_successful_processed_file_names(
+    connection: Connection,
+) -> set[str]:
+    return {
+        str(row[0])
+        for row in connection.execute(
+            """
+            SELECT file_name
+            FROM audit.processed_files
+            WHERE status = 'SUCCESS'
+            """
+        ).fetchall()
+    }
+
+
+def bootstrap_processed_files_if_needed(
+    connection: Connection,
+) -> None:
+    processed_count = int(
+        connection.execute(
+            "SELECT COUNT(*) FROM audit.processed_files"
+        ).fetchone()[0]
+    )
+
+    raw_file_names = get_raw_file_names(connection)
+
+    if processed_count == 0 and raw_file_names:
+        inserted_rows = connection.execute(
+            """
+            WITH latest_success AS (
+                SELECT DISTINCT ON (source_file)
+                    source_file,
+                    file_hash,
+                    COALESCE(finished_at, started_at) AS processed_at,
+                    row_count
+                FROM audit.loaded_files
+                WHERE status = 'SUCCESS'
+                ORDER BY
+                    source_file,
+                    COALESCE(finished_at, started_at) DESC
+            )
+            INSERT INTO audit.processed_files (
+                file_name,
+                file_hash,
+                processed_at,
+                row_count,
+                status
+            )
+            SELECT
+                source_file,
+                file_hash,
+                processed_at,
+                row_count::INTEGER,
+                'SUCCESS'
+            FROM latest_success
+            WHERE source_file = ANY(%s)
+            ON CONFLICT (file_name) DO NOTHING
+            RETURNING file_name
+            """,
+            (list(raw_file_names),),
+        ).fetchall()
+
+        if not inserted_rows:
+            raise RuntimeError(
+                "A RAW já possui dados, mas não foi possível reconstruir "
+                "audit.processed_files a partir de audit.loaded_files. "
+                "Execute --full-refresh para criar um estado idempotente."
+            )
+
+        print(
+            "[MIGRAÇÃO] audit.processed_files preenchida com "
+            f"{len(inserted_rows)} arquivos da Etapa 2."
+        )
+
+    raw_file_names = get_raw_file_names(connection)
+    successful_files = get_successful_processed_file_names(connection)
+
+    raw_without_control = raw_file_names.difference(successful_files)
+    control_without_raw = successful_files.difference(raw_file_names)
+
+    if raw_without_control:
+        sample = ", ".join(sorted(raw_without_control)[:5])
+        raise RuntimeError(
+            "Existem arquivos na RAW sem controle idempotente em "
+            f"audit.processed_files. Exemplos: {sample}. "
+            "Execute --full-refresh."
+        )
+
+    if control_without_raw:
+        sample = ", ".join(sorted(control_without_raw)[:5])
+        raise RuntimeError(
+            "Existem arquivos marcados como processados sem linhas na RAW. "
+            f"Exemplos: {sample}. Execute --full-refresh."
+        )
 
 
 def create_batch(
@@ -481,7 +657,8 @@ def create_file_audit(
         VALUES (
             %s, %s, %s, %s, %s, %s, %s,
             CASE
-                WHEN %s = 'SKIPPED' THEN CURRENT_TIMESTAMP
+                WHEN %s IN ('SKIPPED', 'FAILED')
+                    THEN CURRENT_TIMESTAMP
                 ELSE NULL
             END
         )
@@ -582,24 +759,21 @@ def main() -> int:
             execute_ddl(connection)
             validate_raw_schema(connection)
 
+            if arguments.full_refresh or arguments.recreate_tables:
+                reset_raw_and_processed_files(connection)
+            else:
+                bootstrap_processed_files_if_needed(connection)
+
             discovered_files = discover_files(data_dir)
+
             create_batch(
                 connection=connection,
                 batch_id=batch_id,
                 total_files=len(discovered_files),
             )
 
-            if arguments.full_refresh or arguments.recreate_tables:
-                truncate_raw_tables(connection)
-
-            force_load = (
-                arguments.force
-                or arguments.full_refresh
-                or arguments.recreate_tables
-            )
-
             print("=" * 72)
-            print("CARGA DA CAMADA RAW")
+            print("CARGA IDEMPOTENTE DA CAMADA RAW")
             print("=" * 72)
             print(f"Batch ID: {batch_id}")
             print(f"Diretório: {data_dir}")
@@ -617,13 +791,15 @@ def main() -> int:
                     tz=timezone.utc,
                 )
 
+                processed = get_processed_file(
+                    connection,
+                    source_file,
+                )
+
                 if (
-                    not force_load
-                    and was_file_loaded(
-                        connection,
-                        source_file,
-                        file_hash,
-                    )
+                    processed is not None
+                    and processed.status == "SUCCESS"
+                    and processed.file_hash == file_hash
                 ):
                     create_file_audit(
                         connection=connection,
@@ -639,6 +815,38 @@ def main() -> int:
                     print(f"[IGNORADO] {source_file}")
                     continue
 
+                if (
+                    processed is not None
+                    and processed.status == "SUCCESS"
+                    and processed.file_hash != file_hash
+                ):
+                    message = (
+                        f"{source_file}: o arquivo já foi processado, mas "
+                        "seu conteúdo mudou. Para substituir toda a massa, "
+                        "execute o carregador com --full-refresh."
+                    )
+                    file_load_id = create_file_audit(
+                        connection=connection,
+                        batch_id=batch_id,
+                        source_file=source_file,
+                        target_table=f"raw.{spec.table}",
+                        file_hash=file_hash,
+                        file_size_bytes=file_stat.st_size,
+                        file_modified_at=file_modified_at,
+                        status="RUNNING",
+                    )
+                    finish_file_audit(
+                        connection=connection,
+                        file_load_id=file_load_id,
+                        status="FAILED",
+                        row_count=0,
+                        error_message=message,
+                    )
+                    failed_files += 1
+                    errors.append(message)
+                    print(f"[BLOQUEADO] {message}", file=sys.stderr)
+                    continue
+
                 file_load_id = create_file_audit(
                     connection=connection,
                     batch_id=batch_id,
@@ -648,6 +856,14 @@ def main() -> int:
                     file_size_bytes=file_stat.st_size,
                     file_modified_at=file_modified_at,
                     status="RUNNING",
+                )
+
+                mark_processed_file(
+                    connection=connection,
+                    file_name=source_file,
+                    file_hash=file_hash,
+                    row_count=0,
+                    status="PROCESSING",
                 )
 
                 try:
@@ -661,7 +877,6 @@ def main() -> int:
                             source_columns=spec.columns,
                             rows=build_rows(
                                 frame=frame,
-                                source_columns=spec.columns,
                                 source_file=source_file,
                                 loaded_at=loaded_at,
                                 batch_id=batch_id,
@@ -672,6 +887,13 @@ def main() -> int:
                             file_load_id=file_load_id,
                             status="SUCCESS",
                             row_count=len(frame),
+                        )
+                        mark_processed_file(
+                            connection=connection,
+                            file_name=source_file,
+                            file_hash=file_hash,
+                            row_count=len(frame),
+                            status="SUCCESS",
                         )
 
                     loaded_files += 1
@@ -693,11 +915,18 @@ def main() -> int:
                         row_count=0,
                         error_message=str(error),
                     )
+                    mark_processed_file(
+                        connection=connection,
+                        file_name=source_file,
+                        file_hash=file_hash,
+                        row_count=0,
+                        status="FAILED",
+                    )
                     print(f"[FALHA] {message}", file=sys.stderr)
 
             if failed_files == 0:
                 batch_status = "SUCCESS"
-            elif loaded_files > 0:
+            elif loaded_files > 0 or skipped_files > 0:
                 batch_status = "PARTIAL"
             else:
                 batch_status = "FAILED"
@@ -728,7 +957,10 @@ def main() -> int:
             return 0 if failed_files == 0 else 1
 
     except Exception as error:
-        print(f"Falha geral na carga RAW: {error}", file=sys.stderr)
+        print(
+            f"Falha geral na carga RAW: {error}",
+            file=sys.stderr,
+        )
 
         try:
             with connect_database() as connection:
